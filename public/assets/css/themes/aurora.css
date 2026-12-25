@@ -1,0 +1,14 @@
+/* NEXUS OS — Aurora theme */
+:root {
+    --bg-0: #0A0E1A;
+    --bg-1: #141B2E;
+    --bg-2: #1B2540;
+    --accent: #6C8CFF;
+    --accent-2: #45D6A0;
+    --text-0: #F0F4FF;
+    --text-1: #7B88A6;
+    --success: #45D6A0;
+    --danger: #FF647C;
+    --warning: #FFB86B;
+    --info: #6C8CFF;
+}

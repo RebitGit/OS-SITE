@@ -1,0 +1,24 @@
+{
+    "name": "nexus/os",
+    "description": "NEXUS OS — Browser-based Virtual Operating System",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        },
+        "files": [
+            "app/Helpers/Html.php",
+            "app/Helpers/Csrf.php",
+            "app/Helpers/Flash.php",
+            "app/Helpers/Path.php"
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

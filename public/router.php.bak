@@ -1,0 +1,16 @@
+<?php
+/**
+ * Router для встроенного PHP-сервера.
+ * Отдаёт статические файлы (css, js, images) напрямую,
+ * всё остальное передаёт в index.php.
+ */
+
+$uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+
+// Если файл существует — отдаём его напрямую
+if ($uri !== '/' && is_file(__DIR__ . $uri)) {
+    return false; // PHP built-in server обработает файл
+}
+
+// Иначе — front controller
+require __DIR__ . '/index.php';

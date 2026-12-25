@@ -1,0 +1,165 @@
+/* NEXUS OS — Auth pages */
+.auth-body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: var(--bg-0);
+    overflow-x: hidden;
+    position: relative;
+}
+
+.auth-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.auth-bg__glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.5;
+}
+.auth-bg__glow--1 {
+    top: -200px;
+    left: -200px;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    animation: auth-glow-float 18s ease-in-out infinite;
+}
+.auth-bg__glow--2 {
+    bottom: -200px;
+    right: -200px;
+    background: radial-gradient(circle, var(--accent-2) 0%, transparent 70%);
+    animation: auth-glow-float 22s ease-in-out infinite reverse;
+}
+@keyframes auth-glow-float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(60px, -40px); }
+}
+.auth-bg__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(108,140,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108,140,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 75%);
+}
+
+.auth-shell {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+}
+
+.auth-brand {
+    text-align: center;
+    margin-bottom: 32px;
+}
+.auth-brand__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--text-0);
+}
+.auth-brand__slogan {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: var(--text-1);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.auth-main {
+    animation: auth-card-in .4s ease-out;
+}
+@keyframes auth-card-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.auth-card {
+    padding: 32px;
+    background: rgba(21,30,45,0.78);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(108,140,255,0.18);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.auth-card--wide { max-width: 520px; }
+.auth-card__title {
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-0);
+    letter-spacing: -0.01em;
+}
+.auth-card__subtitle {
+    margin: 0 0 24px;
+    font-size: 13px;
+    color: var(--text-1);
+}
+.auth-card__links {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-1);
+}
+.auth-card__links a { color: var(--accent); }
+.auth-card__links a:hover { color: #8DA5FF; text-decoration: underline; }
+
+.auth-errors {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    background: rgba(255,100,124,0.08);
+    border: 1px solid rgba(255,100,124,0.3);
+    border-radius: var(--radius-md);
+}
+.auth-error {
+    font-size: 13px;
+    color: #FFB4C0;
+    line-height: 1.5;
+}
+.auth-error + .auth-error { margin-top: 6px; }
+
+.auth-debug {
+    padding: 12px 14px;
+    background: rgba(255,184,107,0.08);
+    border: 1px solid rgba(255,184,107,0.25);
+    border-radius: var(--radius-md);
+    font-size: 12px;
+    color: var(--text-0);
+    word-break: break-all;
+}
+.auth-debug a { color: var(--warning); }
+
+.auth-footer {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #5A6478;
+    letter-spacing: 0.04em;
+}
+
+.profile-form { margin: 0; }
+
+@media (max-width: 520px) {
+    .auth-body { padding: 24px 16px; }
+    .auth-card { padding: 24px 20px; }
+    .auth-card__title { font-size: 20px; }
+}

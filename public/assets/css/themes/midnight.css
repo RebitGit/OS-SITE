@@ -1,0 +1,14 @@
+/* NEXUS OS — Midnight theme */
+:root {
+    --bg-0: #05070D;
+    --bg-1: #0A0F1A;
+    --bg-2: #101725;
+    --accent: #4A6CF7;
+    --accent-2: #8B6FE0;
+    --text-0: #E8ECF5;
+    --text-1: #6B7688;
+    --success: #3EC28A;
+    --danger: #E85770;
+    --warning: #F0A85A;
+    --info: #4A6CF7;
+}
